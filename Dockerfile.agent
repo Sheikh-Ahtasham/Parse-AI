@@ -1,0 +1,23 @@
+FROM python:3.12-slim
+
+# Turn detector and VAD ship as ONNX models; download them at build time so a
+# cold start does not pay for it and a locked-down runtime does not need egress.
+ENV PYTHONUNBUFFERED=1 \
+    OTEL_TRACES_EXPORTER=none \
+    OTEL_LOGS_EXPORTER=none \
+    OTEL_METRICS_EXPORTER=none
+
+WORKDIR /app
+
+COPY pyproject.toml ./
+COPY luma_agent ./luma_agent
+RUN pip install --no-cache-dir .
+
+COPY main.py ./
+RUN python main.py download-files
+
+# Non-root: the agent never needs to write outside its own log directory.
+RUN useradd --create-home agent && mkdir -p /app/logs && chown -R agent /app
+USER agent
+
+CMD ["python", "main.py", "start"]
