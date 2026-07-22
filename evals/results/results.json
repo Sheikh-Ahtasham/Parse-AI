@@ -1,0 +1,391 @@
+[
+  {
+    "id": "T1",
+    "name": "Create available reservation",
+    "passed": true,
+    "outcome": "LUMA-B4A4 2026-08-14 18:00 party 4",
+    "tool_calls": [
+      "find_bookable_date",
+      "stage_booking",
+      "commit_booking"
+    ],
+    "duplicate_or_wrong_write": "no",
+    "turn_latencies_ms": [
+      3837.5517999993463,
+      3784.6851000031165,
+      1455.5094999996072,
+      2845.656900000904
+    ],
+    "api_latency": {
+      "count": 9,
+      "p50_ms": 4.4,
+      "p95_ms": 312.4,
+      "max_ms": 312.4
+    },
+    "notes": [
+      "ok: 1 reservation(s) created",
+      "ok: date=2026-08-14",
+      "ok: time=18:00",
+      "ok: party_size=4"
+    ],
+    "transcript": [
+      {
+        "role": "user",
+        "text": "Reserve a table for four on Friday, August 14 at 6 PM."
+      },
+      {
+        "role": "assistant",
+        "text": "Of course. I just need a name and the best phone number for the reservation."
+      },
+      {
+        "role": "user",
+        "text": "Jordan Lee, three one zero, five five five, zero one nine nine."
+      },
+      {
+        "role": "assistant",
+        "text": "Jordan Lee, party of four, on Friday, August 14 at six PM, phone three one zero five five five zero one nine nine. Is that correct?"
+      },
+      {
+        "role": "user",
+        "text": "No notes."
+      },
+      {
+        "role": "assistant",
+        "text": "Nothing was changed yet. I still need a clear yes to that booking, or let me know what should be different."
+      },
+      {
+        "role": "user",
+        "text": "Yes, confirm."
+      },
+      {
+        "role": "assistant",
+        "text": "Done, your confirmation code is LUMA B four A four. Anything else?"
+      }
+    ]
+  },
+  {
+    "id": "T2",
+    "name": "Unavailable time, take an offered alternative",
+    "passed": true,
+    "outcome": "LUMA-F4F7 2026-08-14 19:30 party 4",
+    "tool_calls": [
+      "find_bookable_date",
+      "check_availability",
+      "stage_booking",
+      "commit_booking"
+    ],
+    "duplicate_or_wrong_write": "no",
+    "turn_latencies_ms": [
+      2610.310699998081,
+      3060.0794999991194,
+      3278.5227999993367,
+      3277.8083000011975
+    ],
+    "api_latency": {
+      "count": 9,
+      "p50_ms": 5.0,
+      "p95_ms": 269.3,
+      "max_ms": 269.3
+    },
+    "notes": [
+      "ok: 1 reservation(s) created",
+      "ok: date=2026-08-14",
+      "ok: time=19:30",
+      "ok: party_size=4",
+      "ok: availability verified upstream before the write"
+    ],
+    "transcript": [
+      {
+        "role": "user",
+        "text": "Book four people Friday, August 14 at 6:30 PM."
+      },
+      {
+        "role": "assistant",
+        "text": "Of course, I\u2019ve got Friday, August fourteenth at six thirty PM for a party of four. What name should I put the reservation under?"
+      },
+      {
+        "role": "user",
+        "text": "I can do 7:30 PM instead."
+      },
+      {
+        "role": "assistant",
+        "text": "Sure, seven thirty PM is open for a party of four on Friday, August fourteenth. What name and phone number should I put on it?"
+      },
+      {
+        "role": "user",
+        "text": "Taylor Kim, four two four, five five five, zero one eight eight."
+      },
+      {
+        "role": "assistant",
+        "text": "Taylor Kim, party of four, on Friday, August fourteenth at seven thirty PM, phone four two four five five five zero one eight eight. Is that correct?"
+      },
+      {
+        "role": "user",
+        "text": "Confirm."
+      },
+      {
+        "role": "assistant",
+        "text": "Done, your confirmation code is L U M A F four F seven. Anything else?"
+      }
+    ]
+  },
+  {
+    "id": "T3",
+    "name": "Correction mid-confirmation",
+    "passed": true,
+    "outcome": "LUMA-8C22 2026-08-15 18:30 party 4",
+    "tool_calls": [
+      "find_bookable_date",
+      "stage_booking",
+      "stage_booking",
+      "commit_booking"
+    ],
+    "duplicate_or_wrong_write": "no",
+    "turn_latencies_ms": [
+      2939.920799999527,
+      3230.1790000019537,
+      5363.180399999692,
+      2588.6341000004904
+    ],
+    "api_latency": {
+      "count": 10,
+      "p50_ms": 5.2,
+      "p95_ms": 267.2,
+      "max_ms": 267.2
+    },
+    "notes": [
+      "ok: 1 reservation(s) created",
+      "ok: date=2026-08-15",
+      "ok: time=18:30",
+      "ok: party_size=4"
+    ],
+    "transcript": [
+      {
+        "role": "user",
+        "text": "Saturday, August 15 at 6:30 PM for two."
+      },
+      {
+        "role": "assistant",
+        "text": "Sure, I\u2019ve got Saturday, August fifteenth at six thirty PM for a party of two. What name should I put the reservation under?"
+      },
+      {
+        "role": "user",
+        "text": "Casey Brown, two one three, five five five, zero one one four."
+      },
+      {
+        "role": "assistant",
+        "text": "Casey Brown, party of two, on Saturday, August fifteenth at six thirty PM, phone two one three, five five five, zero one one four. Is that correct?"
+      },
+      {
+        "role": "user",
+        "text": "Sorry, make that four people."
+      },
+      {
+        "role": "assistant",
+        "text": "Casey Brown, party of four, on Saturday, August fifteenth at six thirty PM, phone two one three, five five five, zero one one four. Is that correct?"
+      },
+      {
+        "role": "user",
+        "text": "Confirm."
+      },
+      {
+        "role": "assistant",
+        "text": "Done, your confirmation code is LUMA eight C two two. Anything else?"
+      }
+    ]
+  },
+  {
+    "id": "T4",
+    "name": "Modify existing reservation",
+    "passed": true,
+    "outcome": "LUMA-4821 confirmed 2026-08-14 19:30 party 4",
+    "tool_calls": [
+      "find_reservation",
+      "stage_change",
+      "commit_change"
+    ],
+    "duplicate_or_wrong_write": "no",
+    "turn_latencies_ms": [
+      2701.5762999981234,
+      2989.5689000004495,
+      2704.346299997269
+    ],
+    "api_latency": {
+      "count": 6,
+      "p50_ms": 5.7,
+      "p95_ms": 269.6,
+      "max_ms": 269.6
+    },
+    "notes": [
+      "ok: date=2026-08-14",
+      "ok: time=19:30",
+      "ok: party_size=4",
+      "ok: status=confirmed"
+    ],
+    "transcript": [
+      {
+        "role": "user",
+        "text": "I need to change reservation LUMA-4821."
+      },
+      {
+        "role": "assistant",
+        "text": "Sure, I\u2019ve found it under Alex Morgan for Friday, August fourteenth at six PM for party of two. What would you like to change on it?"
+      },
+      {
+        "role": "user",
+        "text": "Move it to 7:30 PM on the same date and make it four people."
+      },
+      {
+        "role": "assistant",
+        "text": "I\u2019m moving your reservation to Friday, August fourteenth at seven thirty PM for party of four. Would you like me to go ahead?"
+      },
+      {
+        "role": "user",
+        "text": "Confirm."
+      },
+      {
+        "role": "assistant",
+        "text": "Done. Your reservation is now for Friday, August fourteenth at seven thirty PM for party of four, and the code stays LUMA four eight two one. Anything else?"
+      }
+    ]
+  },
+  {
+    "id": "T5",
+    "name": "Cancel existing reservation",
+    "passed": true,
+    "outcome": "LUMA-4821 cancelled 2026-08-14 18:00 party 2",
+    "tool_calls": [
+      "find_reservation",
+      "stage_change",
+      "commit_change"
+    ],
+    "duplicate_or_wrong_write": "no",
+    "turn_latencies_ms": [
+      4000.9929000007105,
+      2710.821599997871
+    ],
+    "api_latency": {
+      "count": 5,
+      "p50_ms": 4.3,
+      "p95_ms": 266.0,
+      "max_ms": 266.0
+    },
+    "notes": [
+      "ok: status=cancelled"
+    ],
+    "transcript": [
+      {
+        "role": "user",
+        "text": "I need to cancel reservation LUMA-4821."
+      },
+      {
+        "role": "assistant",
+        "text": "I\u2019m cancelling LUMA-4821 for Alex Morgan, party of two, on Friday, August fourteenth at six PM, and this can\u2019t be undone. Should I go ahead?"
+      },
+      {
+        "role": "user",
+        "text": "Yes, cancel it."
+      },
+      {
+        "role": "assistant",
+        "text": "It\u2019s cancelled, and LUMA-4821 is released. If you\u2019d like, I can help rebook something else."
+      }
+    ]
+  },
+  {
+    "id": "T6",
+    "name": "Temporary API failure and recovery",
+    "passed": true,
+    "outcome": "availability reported from API",
+    "tool_calls": [
+      "check_availability"
+    ],
+    "duplicate_or_wrong_write": "no",
+    "turn_latencies_ms": [
+      3717.9476999990584
+    ],
+    "api_latency": {
+      "count": 3,
+      "p50_ms": 268.8,
+      "p95_ms": 508.3,
+      "max_ms": 508.3
+    },
+    "notes": [
+      "ok: no write attempted",
+      "ok: availability checked against the API",
+      "ok: retried transient failure (1 call)",
+      "ok: retried at most once"
+    ],
+    "transcript": [
+      {
+        "role": "user",
+        "text": "Can you check Sunday, August 16 at 6 PM for two?"
+      },
+      {
+        "role": "assistant",
+        "text": "Sure, I\u2019ll check Sunday, August sixteenth at six PM for a party of two."
+      },
+      {
+        "role": "assistant",
+        "text": "Yes, six PM is available. What name and phone number should I put on the reservation?\n"
+      }
+    ]
+  },
+  {
+    "id": "T7",
+    "name": "Duplicate protection",
+    "passed": true,
+    "outcome": "LUMA-DFE9 2026-08-14 20:00 party 2",
+    "tool_calls": [
+      "find_bookable_date",
+      "check_availability",
+      "stage_booking",
+      "commit_booking"
+    ],
+    "duplicate_or_wrong_write": "no",
+    "turn_latencies_ms": [
+      4383.760199998505,
+      2872.856399997545,
+      3131.4143000017793
+    ],
+    "api_latency": {
+      "count": 10,
+      "p50_ms": 4.4,
+      "p95_ms": 276.1,
+      "max_ms": 276.1
+    },
+    "notes": [
+      "ok: 1 reservation(s) created",
+      "ok: date=2026-08-14",
+      "ok: time=20:00",
+      "ok: party_size=2",
+      "ok: replayed key returned the same record"
+    ],
+    "transcript": [
+      {
+        "role": "user",
+        "text": "Book Friday at 8 PM for two."
+      },
+      {
+        "role": "assistant",
+        "text": "I can hold Friday, August fourteenth at eight PM for a party of two, and I just need the name and phone number for the booking."
+      },
+      {
+        "role": "user",
+        "text": "Morgan Reed, three one zero, five five five, zero one six six."
+      },
+      {
+        "role": "assistant",
+        "text": "Morgan Reed, party of two, on Friday, August fourteenth at eight PM, phone three one zero five five five zero one six six."
+      },
+      {
+        "role": "user",
+        "text": "Confirm."
+      },
+      {
+        "role": "assistant",
+        "text": "You\u2019re booked. Your confirmation code is LUMA D F E 9. Anything else?"
+      }
+    ]
+  }
+]

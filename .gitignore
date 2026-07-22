@@ -1,7 +1,8 @@
 .venv/
 __pycache__/
 *.pyc
+.ruff_cache/
 .env
 logs/
-evals/results/
+evals/results/*
 !evals/results/results.json
